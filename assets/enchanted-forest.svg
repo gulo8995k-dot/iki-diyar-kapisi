@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs><linearGradient id="forestSky" x2="0" y2="1"><stop stop-color="#11192a"/><stop offset="1" stop-color="#324b43"/></linearGradient><radialGradient id="glow"><stop stop-color="#d8b66a" stop-opacity=".8"/><stop offset="1" stop-color="#d8b66a" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#forestSky)" d="M0 0h1600v900H0z"/><circle cx="810" cy="440" r="390" fill="url(#glow)"/>
+  <path fill="#1d382f" d="M0 400 170 80l170 320 115-238 145 238 150-370 190 370 140-265 155 265 160-340 205 340v500H0z"/>
+  <path fill="#10251e" d="m0 570 125-285 125 285 160-245 150 245 170-370 180 370 190-270 140 270 170-320 190 320v330H0z"/>
+  <path fill="#0a1715" d="m0 735 160-310 158 310 170-230 158 230 175-370 170 370 165-250 170 250 155-330 159 330v165H0z"/>
+  <path fill="#d8b66a" opacity=".35" d="M765 900 805 520l34 380z"/>
+</svg>

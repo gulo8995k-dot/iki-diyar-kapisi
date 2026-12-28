@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#211c32"/><stop offset="1" stop-color="#0e1219"/></linearGradient></defs>
+  <path fill="url(#room)" d="M0 0h1600v900H0z"/><path fill="#402c2c" d="M100 110h1400v610H100z"/><path fill="#171822" d="M135 145h1330v560H135z"/>
+  <g fill="#bb9050"><path d="M185 180h22v180h-22zM220 180h31v180h-31zM264 180h18v180h-18zM300 180h34v180h-34zM355 180h20v180h-20zM400 180h30v180h-30zM453 180h21v180h-21zM500 180h36v180h-36zM560 180h20v180h-20zM600 180h28v180h-28zM655 180h22v180h-22zM700 180h36v180h-36zM765 180h20v180h-20zM810 180h30v180h-30zM865 180h22v180h-22zM910 180h36v180h-36zM975 180h20v180h-20zM1020 180h32v180h-32zM1080 180h20v180h-20zM1125 180h36v180h-36zM1190 180h22v180h-22zM1235 180h31v180h-31zM1290 180h20v180h-20zM1335 180h34v180h-34z"/></g>
+  <path fill="#815b35" d="M150 365h1300v28H150zM150 570h1300v30H150z"/><path fill="#332736" d="M0 780h1600v120H0z"/><path fill="#d9b66a" opacity=".75" d="M790 500h20l15 75h-50z"/>
+  <path fill="#f3d48e" opacity=".18" d="M800 500 510 900h580z"/>
+</svg>
