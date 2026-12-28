@@ -59,12 +59,11 @@
     .sorting-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
     .sorting-options button{text-align:left}
     .house-badge{display:inline-block;font:13px Cinzel,serif;letter-spacing:2px;padding:6px 12px;border:1px solid var(--gold);background:#2d2215;color:var(--gold);margin:10px 0}
-    .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0}
+    .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0}
     .photo-card{padding:8px;background:#14192dcc;border:1px solid #d4af3766;border-radius:10px;cursor:zoom-in;text-align:center}
-    .photo-card img{width:100%;height:180px;object-fit:cover;border-radius:7px;display:block}
+    .photo-card img{width:100%;height:230px;object-fit:contain;background:#0b0d13;border-radius:7px;display:block}
     .photo-card h4{color:var(--gold);margin:8px 0 2px;font:600 14px Cinzel,serif}
     .photo-card p{font-size:14px;opacity:.8;margin:0}
-    .photo-card img:not([src]){visibility:hidden}
     .letter{margin-top:25px;line-height:1.7;background:linear-gradient(135deg,#211b2d,#16251f)}
     .letter h3{font:600 21px Cinzel,serif;color:var(--gold)}
     footer{text-align:center;padding:35px 20px;border-top:1px solid #c7a75b44;color:#aaa18e;font-size:16px}
@@ -139,11 +138,10 @@
           <article class="book"><div class="cover">🦌</div><h3>Harry Potter ve Azkaban Tutsağı</h3><p>Geçmişten gelen bir isim, Harry'nin hayatını ve bildiği gerçekleri değiştirir.</p><div class="book-actions"><button class="small-btn" onclick="readBook('Harry Potter ve Azkaban Tutsağı','Harry, kaçak bir mahkûmun peşindeki gizemi araştırırken geçmişiyle ilgili önemli gerçekleri öğrenir.')">Kitap kartını aç</button><a class="small-btn" href="https://openlibrary.org/search?q=Harry+Potter+and+the+Prisoner+of+Azkaban" target="_blank" rel="noopener noreferrer">Open Library ↗</a></div></article>
         </div>
         <div class="gallery" aria-label="Büyülü dünya fotoğraf galerisi">
-          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/moonlit-tower.svg" alt="Ay ışığında büyülü kule illüstrasyonu"><h4>Harry Potter</h4><p>Sağ Kalan Çocuk</p></div>
-          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/ancient-library.svg" alt="Eski kitaplarla dolu büyülü kütüphane illüstrasyonu"><h4>Hermione Granger</h4><p>En Zeki Cadı</p></div>
-          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/starlit-mountains.svg" alt="Yıldızlı dağ manzarası illüstrasyonu"><h4>Ron Weasley</h4><p>Sadık Dost</p></div>
-          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/wildflower-meadow.svg" alt="Büyülü kır çiçekleri illüstrasyonu"><h4>Albus Dumbledore</h4><p>Hogwarts Müdürü</p></div>
-          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/enchanted-forest.svg" alt="Güneş ışıklı orman yolu illüstrasyonu"><h4>Altın Üçlü</h4><p>Hogwarts Dostluğu</p></div>
+          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/harry.jpg" alt="Harry Potter"><h4>Harry Potter</h4><p>Sağ Kalan Çocuk</p></div>
+          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/ron.jpg" alt="Ron Weasley"><h4>Ron Weasley</h4><p>Sadık Dost</p></div>
+          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/albus.jpg" alt="Albus Dumbledore"><h4>Albus Dumbledore</h4><p>Hogwarts Müdürü</p></div>
+          <div class="photo-card" onclick="fotoAc(this)"><img src="assets/golden-trio.jpg" alt="Harry Potter, Hermione Granger ve Ron Weasley"><h4>Altın Üçlü</h4><p>Hogwarts Dostluğu</p></div>
         </div>
         <div class="sorting-box" id="sortingHostHarry"></div>
       </section>
@@ -184,8 +182,9 @@
     <section class="content" style="padding-top:0"><div id="bookResult" class="letter" style="display:none"><h3 id="bookTitle"></h3><p id="bookText"></p><button class="small-btn" onclick="document.getElementById('bookResult').style.display='none'">Rafa geri koy</button></div></section>
   </main>
   <footer>✦ İki Diyarın Kapısı ✦<br>Biraz büyü, biraz macera, bolca sevgiyle hazırlandı.</footer>
+  <audio id="backgroundMusic" src="assets/harry.mp3" preload="metadata" loop></audio>
   <button class="music-fab" id="musicFab" aria-label="Müzik panelini aç" onclick="toggleMusicPanel()">♫</button>
-  <div class="music-panel" id="musicPanel"><h3 id="musicTitle">Büyülü ortam müziği</h3><p id="musicStatus">Müzik kapalı</p><button class="small-btn" id="musicToggle" onclick="toggleMusic()">▶ Müziği başlat</button><label for="volume">Ses düzeyi</label><input id="volume" type="range" min="0" max="0.35" value="0.12" step="0.01" oninput="setVolume(this.value)"><p style="font-size:13px">Tarayıcı izni için müziği düğmeye dokunarak başlat.</p></div>
+  <div class="music-panel" id="musicPanel"><h3 id="musicTitle">Arka plan müziği</h3><p id="musicStatus">Müzik kapalı</p><button class="small-btn" id="musicToggle" onclick="toggleMusic()">▶ Müziği başlat</button><label for="volume">Ses düzeyi</label><input id="volume" type="range" min="0" max="0.35" value="0.12" step="0.01" oninput="setVolume(this.value)"><p style="font-size:13px">Tarayıcı izni için müziği düğmeye dokunarak başlat.</p></div>
   <div class="modal" id="photoModal" onclick="closePhoto()" role="dialog" aria-modal="true" aria-label="Fotoğraf önizlemesi"><img id="largePhoto" src="" alt=""><p id="largeCaption"></p><span style="color:#fff;opacity:.7;font-size:13px">Kapatmak için dokun</span></div>
   <script>
     const questions=[
@@ -230,15 +229,13 @@
     function resetSorting(){sortStep=0;sortScores=Object.fromEntries(houses.map(h=>[h,0]));sortFinished=false;renderSorting()}
     function fotoAc(card){const image=card.querySelector("img");document.getElementById("largePhoto").src=image.src;document.getElementById("largePhoto").alt=image.alt;document.getElementById("largeCaption").textContent=card.querySelector("h4").textContent+" — "+card.querySelector("p").textContent;document.getElementById("photoModal").classList.add("open")}
     function closePhoto(){document.getElementById("photoModal").classList.remove("open")}
-    function openPage(key,event){if(event)event.preventDefault();if(!document.getElementById("page-"+key))key="hero";document.querySelectorAll(".page-view").forEach(page=>page.classList.toggle("active",page.id==="page-"+key));document.querySelectorAll(".nav a").forEach(link=>link.classList.toggle("active",link.dataset.pageLink===key));document.querySelectorAll(".bg-slide").forEach(slide=>slide.classList.toggle("active",slide.dataset.bg===key));document.getElementById("musicTitle").textContent=(themes[key]||themes.hero).title;if(isPlaying)startMusic();window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#"+key)}
+    function openPage(key,event){if(event)event.preventDefault();if(!document.getElementById("page-"+key))key="hero";document.querySelectorAll(".page-view").forEach(page=>page.classList.toggle("active",page.id==="page-"+key));document.querySelectorAll(".nav a").forEach(link=>link.classList.toggle("active",link.dataset.pageLink===key));document.querySelectorAll(".bg-slide").forEach(slide=>slide.classList.toggle("active",slide.dataset.bg===key));window.scrollTo({top:0,behavior:"smooth"});history.replaceState(null,"","#"+key)}
     document.querySelectorAll(".nav a").forEach(link=>link.addEventListener("click",event=>openPage(link.dataset.pageLink,event)));
-    const themes={hero:{title:"Yıldızlı gece",chord:[220,277.18,329.63],notes:[440,392,329.63,392],tempo:900},diyarlar:{title:"Büyülü orman",chord:[196,246.94,293.66],notes:[392,440,493.88,440],tempo:850},harry:{title:"Hogwarts",chord:[174.61,220,261.63],notes:[349.23,392,440,392],tempo:780},lotr:{title:"Orta Dünya",chord:[146.83,196,220],notes:[293.66,329.63,392,329.63],tempo:1000},kutuphane:{title:"Sessiz kütüphane",chord:[164.81,207.65,246.94],notes:[329.63,392,369.99,329.63],tempo:1100},oyunlar:{title:"Macera vakti",chord:[196,246.94,293.66],notes:[392,493.88,440,392],tempo:700},mektup:{title:"Sana özel",chord:[174.61,220,261.63],notes:[349.23,392,440,523.25],tempo:950}};
-    let audioContext=null,masterGain=null,padOscillators=[],musicTimer=null,noteIndex=0,isPlaying=false,currentVolume=.12;
-    function ensureAudio(){if(!audioContext){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio){document.getElementById("musicStatus").textContent="Bu tarayıcı ses üretimini desteklemiyor.";return false}audioContext=new Audio();masterGain=audioContext.createGain();masterGain.gain.value=currentVolume;masterGain.connect(audioContext.destination)}if(audioContext.state==="suspended")audioContext.resume();return true}
-    function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}padOscillators.forEach(osc=>{try{osc.stop();osc.disconnect()}catch(_){}});padOscillators=[]}
-    function startMusic(){if(!ensureAudio())return;stopMusic();const theme=themes[document.querySelector(".page-view.active").id.replace("page-","")]||themes.hero;const now=audioContext.currentTime;theme.chord.forEach(frequency=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="sine";osc.frequency.value=frequency;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+1.1);osc.connect(gain);gain.connect(masterGain);osc.start(now);padOscillators.push(osc)});const playNote=()=>{if(!isPlaying)return;const time=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="sine";osc.frequency.value=theme.notes[noteIndex++%theme.notes.length];gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(.045,time+.08);gain.gain.exponentialRampToValueAtTime(.0001,time+1.05);osc.connect(gain);gain.connect(masterGain);osc.start(time);osc.stop(time+1.1)};playNote();musicTimer=setInterval(playNote,theme.tempo)}
-    function toggleMusic(){isPlaying=!isPlaying;document.getElementById("musicToggle").textContent=isPlaying?"⏸ Müziği duraklat":"▶ Müziği başlat";document.getElementById("musicStatus").textContent=isPlaying?"Özgün ortam müziği çalıyor":"Müzik kapalı";document.getElementById("musicFab").classList.toggle("playing",isPlaying);if(isPlaying)startMusic();else stopMusic()}
-    function setVolume(value){currentVolume=Number(value);if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(currentVolume,audioContext.currentTime,.08)}
+    const backgroundMusic=document.getElementById("backgroundMusic");
+    let isPlaying=false;
+    backgroundMusic.volume=Number(document.getElementById("volume").value);
+    async function toggleMusic(){const status=document.getElementById("musicStatus");if(backgroundMusic.paused){try{await backgroundMusic.play();isPlaying=true;status.textContent="Arka plan müziği çalıyor"}catch(error){isPlaying=false;status.textContent=`Müzik başlatılamadı: ${error.message}`}}else{backgroundMusic.pause();isPlaying=false;status.textContent="Müzik duraklatıldı"}document.getElementById("musicToggle").textContent=isPlaying?"⏸ Müziği duraklat":"▶ Müziği başlat";document.getElementById("musicFab").classList.toggle("playing",isPlaying)}
+    function setVolume(value){backgroundMusic.volume=Number(value)}
     function toggleMusicPanel(){document.getElementById("musicPanel").classList.toggle("open")}
     renderQuestion();renderSorting();
   </script>
